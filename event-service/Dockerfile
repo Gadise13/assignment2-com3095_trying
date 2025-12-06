@@ -1,5 +1,14 @@
+# Use Eclipse Temurin JDK 17 as base
 FROM eclipse-temurin:17-jdk-jammy
-ARG JAR_FILE=build/libs/*.jar
+
+# Set working directory
 WORKDIR /app
-COPY ${JAR_FILE} app.jar
+
+# Copy the built jar
+COPY build/libs/*.jar app.jar
+
+# Expose the application port
+EXPOSE 8083
+
+# Run the application
 ENTRYPOINT ["java","-jar","/app/app.jar"]

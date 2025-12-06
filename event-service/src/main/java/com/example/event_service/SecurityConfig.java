@@ -1,9 +1,11 @@
-package com.group11.event-service.config;
+package com.example.event_service;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.oauth2.jwt.JwtDecoder;
+import org.springframework.security.oauth2.jwt.NimbusJwtDecoder;
 import org.springframework.security.web.SecurityFilterChain;
 
 @Configuration
@@ -16,12 +18,22 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         // OpenAPI/Swagger endpoints protected only to ADMIN
                         .requestMatchers("/v3/api-docs/**", "/swagger-ui.html", "/swagger-ui/**", "/swagger-resources/**").hasRole("ADMIN")
-                        // actuator metrics we may want to allow prometheus to scrape without auth depending on setup.
-                        .requestMatchers("/actuator/prometheus").permitAll() // optional: only if you want Prometheus open
+                        // actuator metrics we may want to allow Prometheus scrape without auth depending on setup
+                        .requestMatchers("/actuator/prometheus").permitAll() // optional
                         .anyRequest().authenticated()
                 )
-                .oauth2ResourceServer(oauth2 -> oauth2.jwt())
-                .csrf(csrf -> csrf.disable()); // disable CSRF for simplicity (adjust for production)
+                .oauth2ResourceServer(oauth2 -> oauth2
+                        .jwt(jwt -> jwt.decoder(jwtDecoder())) // use JwtDecoder bean
+                )
+                .csrf(csrf -> csrf.disable()); // disable CSRF for simplicity
+
         return http.build();
     }
+
+    @Bean
+    public JwtDecoder jwtDecoder() {
+        // Keycloak realm JWKS endpoint
+        return NimbusJwtDecoder.withJwkSetUri("http://keycloak:8080/realms/gbc-wellness/protocol/openid-connect/certs").build();
+    }
 }
+

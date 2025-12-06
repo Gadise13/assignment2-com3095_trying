@@ -1,4 +1,4 @@
-package com.group11.wellness.config;
+package com.example.wellness;
 
 import org.springframework.boot.web.client.RestTemplateBuilder;
 import org.springframework.context.annotation.Bean;

@@ -7,13 +7,13 @@ import org.springframework.web.client.RestTemplate;
 
 @SpringBootApplication
 public class WellnessServiceApplication {
-	public static void main(String[] args) {
-
+    public static void main(String[] args) {
         SpringApplication.run(WellnessServiceApplication.class, args);
-	}
+    }
 
     @Bean
     public RestTemplate restTemplate() {
         return new RestTemplate();
     }
 }
+

@@ -1,4 +1,4 @@
-package com.Comp3095_Group11_Assignment1.goal-tracking-service.config;
+package com.example.goaltracking;
 
 import io.swagger.v3.oas.annotations.OpenAPIDefinition;
 import io.swagger.v3.oas.annotations.enums.SecuritySchemeType;

@@ -1,4 +1,4 @@
-package com.group11.goal-tracking-service.config;
+package com.example.goaltracking;
 
 import io.github.resilience4j.circuitbreaker.CircuitBreakerRegistry;
 import jakarta.annotation.PostConstruct;

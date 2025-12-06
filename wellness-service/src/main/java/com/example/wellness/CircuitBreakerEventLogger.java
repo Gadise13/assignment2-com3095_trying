@@ -1,4 +1,4 @@
-package com.group11.wellness.config;
+package com.example.wellness;
 
 import io.github.resilience4j.circuitbreaker.CircuitBreakerRegistry;
 import jakarta.annotation.PostConstruct;

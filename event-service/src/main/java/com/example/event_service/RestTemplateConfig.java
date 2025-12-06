@@ -1,4 +1,4 @@
-package com.group11.event-service.config;
+package com.example.event_service;
 
 import org.springframework.boot.web.client.RestTemplateBuilder;
 import org.springframework.context.annotation.Bean;

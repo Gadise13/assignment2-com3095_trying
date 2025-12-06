@@ -1,4 +1,5 @@
-package com.group11.event-service.config;
+package com.example.event_service;
+
 
 import io.github.resilience4j.circuitbreaker.CircuitBreakerRegistry;
 import jakarta.annotation.PostConstruct;

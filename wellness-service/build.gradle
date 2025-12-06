@@ -1,9 +1,8 @@
 plugins {
-    id 'io.spring.dependency-management'
-    id 'org.springframework.boot'
+    id 'org.springframework.boot' version '3.3.4'
+    id 'io.spring.dependency-management' version '1.1.5'
     id 'java'
 }
-
 
 group = 'com.example'
 version = '0.0.1-SNAPSHOT'
@@ -19,28 +18,47 @@ repositories {
 }
 
 dependencies {
-    // Spring Boot dependencies
+    // --- Main app dependencies ---
     implementation 'org.springframework.boot:spring-boot-starter-web'
     implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
     implementation 'org.postgresql:postgresql'
+    implementation 'org.springframework.boot:spring-boot-starter-data-redis'
+    implementation 'org.springframework.boot:spring-boot-starter-security'
+    implementation 'org.springframework.boot:spring-boot-starter-oauth2-resource-server'
     implementation 'org.projectlombok:lombok'
-    implementation("org.springdoc:springdoc-openapi-starter-webflux-ui:2.1.0")
     annotationProcessor 'org.projectlombok:lombok'
 
-    // H2 for in-memory tests
-    implementation 'com.h2database:h2'
+    implementation "org.springdoc:springdoc-openapi-starter-webmvc-ui:2.3.0"
 
-    // Test dependencies
-    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    implementation 'org.springframework.boot:spring-boot-starter-aop'
+    implementation 'org.springframework.boot:spring-boot-starter-actuator'
 
-    // Use Testcontainers BOM to manage versions
+    // Resilience4j
+    implementation 'io.github.resilience4j:resilience4j-spring-boot3:2.3.0'
+    implementation 'io.github.resilience4j:resilience4j-circuitbreaker:2.3.0'
+
+    // H2 for dev
+    runtimeOnly 'com.h2database:h2'
+
+    // --- Testcontainers ---
     testImplementation platform('org.testcontainers:testcontainers-bom:1.20.2')
     testImplementation 'org.testcontainers:junit-jupiter'
     testImplementation 'org.testcontainers:postgresql'
-    testImplementation 'org.testcontainers:redis'
+    testImplementation 'org.testcontainers:kafka'
+    testImplementation 'org.testcontainers:mongodb'
+
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+}
+
+
+springBoot {
+    mainClass.set('com.example.wellness.WellnessServiceApplication')
 }
 
 tasks.withType(Test) {
     useJUnitPlatform()
 }
+
+
+
 

@@ -1,4 +1,5 @@
-package com.group11.goal-tracking-service.config;
+package com.example.goaltracking;
+
 
 import org.springframework.boot.web.client.RestTemplateBuilder;
 import org.springframework.context.annotation.Bean;
